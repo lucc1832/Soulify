@@ -16,7 +16,12 @@ import android.location.Location
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
+import com.example.myapplication.data.repository.CityRepository
+import com.example.myapplication.ui.city.CityManagementFragment
+import androidx.lifecycle.Lifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collect
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
@@ -117,7 +122,13 @@ class WeatherFragment : Fragment() {
 
     private fun updateCityUI(cityName: String) {
         view?.findViewById<TextView>(R.id.tv_city)?.text = cityName
-        Toast.makeText(context, "已定位到: $cityName", Toast.LENGTH_SHORT).show()
+        // Toast.makeText(context, "已切换到: $cityName", Toast.LENGTH_SHORT).show() // Optional: reduce toast spam
+        
+        // Add to repository
+        if (cityName != "定位失败" && cityName != "未知城市") {
+            CityRepository.addCity(cityName)
+        }
+        
         // TODO: Refresh weather data based on new city
     }
 
@@ -129,8 +140,8 @@ class WeatherFragment : Fragment() {
             .setPositiveButton("确定") { _, _ ->
                 val city = input.text.toString()
                 if (city.isNotEmpty()) {
+                    CityRepository.addCity(city)
                     updateCityUI(city)
-                    // TODO: Implement actual weather fetching logic here
                 }
             }
             .setNegativeButton("取消", null)
@@ -189,6 +200,34 @@ class HourlyAdapter(private val items: List<HourlyItem>) : RecyclerView.Adapter<
         holder.temp.text = item.temp
     }
     override fun getItemCount() = items.size
+}
+
+class CityAdapter(private val onCityClick: (String) -> Unit) : RecyclerView.Adapter<CityAdapter.ViewHolder>() {
+    private var cities: List<String> = emptyList()
+
+    fun submitList(newCities: List<String>) {
+        cities = newCities
+        notifyDataSetChanged()
+    }
+
+    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tvCityName: TextView = view.findViewById(R.id.tv_city_name)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_city, parent, false)
+        return ViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val city = cities[position]
+        holder.tvCityName.text = city
+        holder.itemView.setOnClickListener {
+            onCityClick(city)
+        }
+    }
+
+    override fun getItemCount() = cities.size
 }
 
 class DailyAdapter(private val items: List<DailyItem>) : RecyclerView.Adapter<DailyAdapter.ViewHolder>() {
