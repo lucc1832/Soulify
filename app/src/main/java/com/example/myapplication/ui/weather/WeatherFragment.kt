@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat
 import com.example.myapplication.data.repository.CityRepository
 import com.example.myapplication.ui.city.CityManagementFragment
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
