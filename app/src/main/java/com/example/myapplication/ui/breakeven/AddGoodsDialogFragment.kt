@@ -61,6 +61,16 @@ class AddGoodsDialogFragment : BottomSheetDialogFragment() {
     private var expireDateVal: Calendar? = null
     private var buyDateVal: Calendar = Calendar.getInstance()
 
+    companion object {
+        fun newInstance(initialType: String): AddGoodsDialogFragment {
+            val args = Bundle()
+            args.putString("initial_type", initialType)
+            val fragment = AddGoodsDialogFragment()
+            fragment.arguments = args
+            return fragment
+        }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -70,11 +80,31 @@ class AddGoodsDialogFragment : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // Handle arguments
+        arguments?.getString("initial_type")?.let { type ->
+            selectedType = type
+        }
+        
         initViews(view)
         setupListeners()
         updateTypeUI()
         updateStatusUI()
         updateDatesUI()
+        
+        // Apply logic based on initial type
+        if (selectedType == "roi") {
+            switchPrice.isChecked = true
+            switchExpire.isChecked = false
+            llPriceInputRow.visibility = View.VISIBLE
+            llExpireDateRow.visibility = View.GONE
+        } else {
+            // expire
+            switchPrice.isChecked = false
+            switchExpire.isChecked = true
+            llPriceInputRow.visibility = View.GONE
+            llExpireDateRow.visibility = View.VISIBLE
+        }
     }
 
     private fun initViews(view: View) {

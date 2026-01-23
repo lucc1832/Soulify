@@ -49,7 +49,7 @@ object BreakevenUtils {
         val breakEvenDate = dateFormat.format(Date(breakEvenMillis))
 
         return CostResult(
-            dailyCost = String.format("%.2f", dailyCost).toDouble(),
+            dailyCost = String.format(java.util.Locale.US, "%.2f", dailyCost).toDouble(),
             daysUsed = daysUsed,
             progress = progress,
             estimatedEndDate = roiEndDate, // This is the "推算到期"

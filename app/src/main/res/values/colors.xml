@@ -19,4 +19,8 @@
     <color name="weather_card_bg">#1AFFFFFF</color>
     <color name="weather_text_primary">#FFFFFF</color>
     <color name="weather_text_secondary">#CCFFFFFF</color>
+
+    <!-- Breakeven Colors -->
+    <color name="expire_orange">#FF9800</color>
+    <color name="cost_green">#4CAF50</color>
 </resources>

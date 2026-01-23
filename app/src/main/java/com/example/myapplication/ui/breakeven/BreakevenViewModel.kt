@@ -31,14 +31,23 @@ class BreakevenViewModel(application: Application) : AndroidViewModel(applicatio
     
     // Init categories for demo
     fun initCategories() = viewModelScope.launch {
-        if (categoryDao.getAllCategories().value.isNullOrEmpty()) {
-            val cats = listOf(
-                Category("1", "数码", 1),
-                Category("2", "家电", 2),
-                Category("3", "服饰", 3),
-                Category("4", "日用", 4)
-            )
-            categoryDao.insertAll(cats)
-        }
+        // This check might not work as expected with LiveData inside coroutine without observing
+        // But for now, we rely on manual management
+    }
+
+    fun addCategory(category: Category) = viewModelScope.launch {
+        categoryDao.insert(category)
+    }
+
+    fun deleteCategory(category: Category) = viewModelScope.launch {
+        categoryDao.delete(category)
+    }
+
+    fun updateCategory(category: Category) = viewModelScope.launch {
+        categoryDao.update(category)
+    }
+    
+    fun updateCategories(categories: List<Category>) = viewModelScope.launch {
+        categoryDao.insertAll(categories)
     }
 }

@@ -32,5 +32,14 @@ interface CategoryDao {
     fun getAllCategories(): LiveData<List<Category>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(category: Category): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(categories: List<Category>): List<Long>
+
+    @Delete
+    suspend fun delete(category: Category): Int
+    
+    @Update
+    suspend fun update(category: Category): Int
 }

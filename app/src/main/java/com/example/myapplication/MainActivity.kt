@@ -56,17 +56,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         navView.setOnItemSelectedListener { item ->
+            val transaction = supportFragmentManager.beginTransaction()
             when (item.itemId) {
                 R.id.navigation_home -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.nav_host_fragment, PortalFragment())
-                        .commit()
+                    // Navigate to Home (Left): Enter from Left, Exit to Right
+                    transaction.setCustomAnimations(
+                        R.anim.slide_in_left, R.anim.slide_out_right
+                    )
+                    transaction.replace(R.id.nav_host_fragment, PortalFragment())
+                    transaction.commit()
                     true
                 }
                 R.id.navigation_me -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.nav_host_fragment, MeFragment())
-                        .commit()
+                    // Navigate to Me (Right): Enter from Right, Exit to Left
+                    transaction.setCustomAnimations(
+                        R.anim.slide_in_right, R.anim.slide_out_left
+                    )
+                    transaction.replace(R.id.nav_host_fragment, MeFragment())
+                    transaction.commit()
                     true
                 }
                 else -> false

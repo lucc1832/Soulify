@@ -106,11 +106,15 @@ class WeatherFragment : Fragment() {
                         updateCityUI(cityName)
                     }
                 } else {
-                    Toast.makeText(context, "无法获取位置信息，请检查定位服务是否开启", Toast.LENGTH_SHORT).show()
+                    context?.let {
+                        Toast.makeText(it, "无法获取位置信息，请检查定位服务是否开启", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
-            .addOnFailureListener {
-                Toast.makeText(context, "定位失败: ${it.message}", Toast.LENGTH_SHORT).show()
+            .addOnFailureListener { e ->
+                context?.let {
+                    Toast.makeText(it, "定位失败: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
             }
     }
 
@@ -145,19 +149,21 @@ class WeatherFragment : Fragment() {
     }
 
     private fun showAddCityDialog() {
-        val input = android.widget.EditText(context)
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("添加城市")
-            .setView(input)
-            .setPositiveButton("确定") { _, _ ->
-                val city = input.text.toString()
-                if (city.isNotEmpty()) {
-                    CityRepository.addCity(city)
-                    updateCityUI(city)
+        context?.let { ctx ->
+            val input = android.widget.EditText(ctx)
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle("添加城市")
+                .setView(input)
+                .setPositiveButton("确定") { _, _ ->
+                    val city = input.text.toString()
+                    if (city.isNotEmpty()) {
+                        CityRepository.addCity(city)
+                        updateCityUI(city)
+                    }
                 }
-            }
-            .setNegativeButton("取消", null)
-            .show()
+                .setNegativeButton("取消", null)
+                .show()
+        }
     }
 
     private fun setupHourlyList(view: View) {

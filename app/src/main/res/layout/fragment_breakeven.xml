@@ -5,6 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#f5f5f7"
+    android:clickable="true"
+    android:focusable="true"
     android:fitsSystemWindows="true">
 
     <!-- Top Title -->
@@ -33,6 +35,7 @@
         app:layout_constraintTop_toBottomOf="@id/tv_page_title">
 
         <LinearLayout
+            android:id="@+id/btn_toggle_expiration"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_chip_white_rounded"
@@ -46,6 +49,7 @@
                 android:text="📌" />
 
             <TextView
+                android:id="@+id/tv_toggle_expiration"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
@@ -56,6 +60,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/btn_toggle_cost"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
@@ -71,6 +76,7 @@
                 android:text="🧾" />
 
             <TextView
+                android:id="@+id/tv_toggle_cost"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
@@ -92,6 +98,8 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="12dp"
         android:paddingVertical="8dp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintTop_toBottomOf="@id/layout_toggles">
 
         <TextView
@@ -143,6 +151,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/label_total_invest"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="总投入"
@@ -170,43 +179,56 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="bottom"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="4dp">
 
                     <TextView
                         android:id="@+id/tv_total_invest"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="¥11486.33"
                         android:textColor="#FFFFFF"
                         android:textSize="32sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:maxLines="1"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMinTextSize="20sp"
+                        app:autoSizeMaxTextSize="32sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tv_fire_icon"
+                        android:layout_marginEnd="8dp"/>
 
                     <TextView
+                        android:id="@+id/tv_fire_icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:layout_marginStart="8dp"
                         android:text="🔥"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toStartOf="@+id/tv_max_daily_cost"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_max_daily_cost"
+                        app:layout_constraintTop_toTopOf="@id/tv_max_daily_cost"
+                        android:layout_marginEnd="2dp"/>
 
                     <TextView
                         android:id="@+id/tv_max_daily_cost"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:layout_marginStart="2dp"
                         android:text="最高日成本 ¥11.46/天"
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <LinearLayout
+                    android:id="@+id/layout_today_amort"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -224,12 +246,15 @@
                         android:layout_marginStart="4dp"
                         android:text="今日摊销 ¥24.76"
                         android:textColor="#FFFFFF"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
                 </LinearLayout>
             </LinearLayout>
 
             <!-- Category Green Section -->
             <LinearLayout
+                android:id="@+id/layout_category_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
@@ -254,6 +279,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_manage_categories"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="管理 >"
