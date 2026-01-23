@@ -7,7 +7,7 @@
     android:background="@drawable/weather_bg_gradient">
 
     <!-- Custom Navigation Bar Area -->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:id="@+id/nav_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -21,11 +21,7 @@
             android:layout_height="40dp"
             android:layout_marginStart="16dp"
             android:padding="8dp"
-            android:src="@android:drawable/ic_media_previous"
-            app:tint="@color/white"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            android:src="@android:drawable/ic_media_previous" />
 
         <TextView
             android:id="@+id/tv_city"
@@ -35,21 +31,15 @@
             android:text="北京市"
             android:textColor="@color/white"
             android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/btn_back"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
-            android:text="📍"
-            app:layout_constraintBottom_toBottomOf="@+id/tv_city"
-            app:layout_constraintStart_toEndOf="@+id/tv_city"
-            app:layout_constraintTop_toTopOf="@+id/tv_city" />
+            android:text="📍" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -65,6 +55,7 @@
 
             <!-- Main Temperature Section -->
             <LinearLayout
+                android:id="@+id/ll_temp_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -119,25 +110,31 @@
             <include layout="@layout/item_weather_daily_card" />
             <include layout="@layout/item_weather_details_grid" />
 
-            <!-- Added Cities List -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginStart="16dp"
-                android:text="已添加城市"
-                android:textColor="@color/white"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_cities"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:nestedScrollingEnabled="false" />
-
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <ImageView
+        android:id="@+id/btn_settings_chart"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="16dp"
+        android:padding="8dp"
+        android:src="@android:drawable/ic_menu_preferences"
+        app:tint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btn_add_chart"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="8dp"
+        android:padding="8dp"
+        android:src="@android:drawable/ic_menu_add"
+        app:tint="@color/white"
+        app:layout_constraintEnd_toStartOf="@id/btn_settings_chart"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

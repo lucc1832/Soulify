@@ -7,6 +7,9 @@ import com.example.myapplication.data.entity.Goods
 
 @Dao
 interface GoodsDao {
+    @Query("SELECT * FROM goods ORDER BY createdAt DESC")
+    fun getAllGoods(): LiveData<List<Goods>>
+
     @Query("SELECT * FROM goods WHERE status = :status ORDER BY createdAt DESC")
     fun getGoodsByStatus(status: String): LiveData<List<Goods>>
 

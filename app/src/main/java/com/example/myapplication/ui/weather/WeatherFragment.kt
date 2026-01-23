@@ -61,6 +61,17 @@ class WeatherFragment : Fragment() {
         view.findViewById<TextView>(R.id.tv_city).setOnClickListener {
             showAddCityDialog()
         }
+
+        view.findViewById<ImageView>(R.id.btn_settings_chart).setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment, CityManagementFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+
+        view.findViewById<ImageView>(R.id.btn_add_chart).setOnClickListener {
+            showAddCityDialog()
+        }
         
         checkLocationPermission()
         
@@ -203,33 +214,8 @@ class HourlyAdapter(private val items: List<HourlyItem>) : RecyclerView.Adapter<
     override fun getItemCount() = items.size
 }
 
-class CityAdapter(private val onCityClick: (String) -> Unit) : RecyclerView.Adapter<CityAdapter.ViewHolder>() {
-    private var cities: List<String> = emptyList()
+// Removed CityAdapter as it is no longer used
 
-    fun submitList(newCities: List<String>) {
-        cities = newCities
-        notifyDataSetChanged()
-    }
-
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvCityName: TextView = view.findViewById(R.id.tv_city_name)
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_city, parent, false)
-        return ViewHolder(view)
-    }
-
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val city = cities[position]
-        holder.tvCityName.text = city
-        holder.itemView.setOnClickListener {
-            onCityClick(city)
-        }
-    }
-
-    override fun getItemCount() = cities.size
-}
 
 class DailyAdapter(private val items: List<DailyItem>) : RecyclerView.Adapter<DailyAdapter.ViewHolder>() {
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {

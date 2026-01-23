@@ -14,7 +14,7 @@ class BreakevenViewModel(application: Application) : AndroidViewModel(applicatio
     private val goodsDao = db.goodsDao()
     private val categoryDao = db.categoryDao()
 
-    val allGoods: LiveData<List<Goods>> = goodsDao.getGoodsByStatus("using")
+    val allGoods: LiveData<List<Goods>> = goodsDao.getAllGoods()
     val allCategories: LiveData<List<Category>> = categoryDao.getAllCategories()
 
     fun addGoods(goods: Goods) = viewModelScope.launch {

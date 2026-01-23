@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Header: Name + Tags -->
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="oppo耳夹耳机"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_tag_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_tag_green"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:textColor="#00b894"
+            android:textSize="10sp"
+            tools:text="电子设备"
+            app:layout_constraintBottom_toBottomOf="@id/tv_name"
+            app:layout_constraintStart_toEndOf="@id/tv_name"
+            app:layout_constraintTop_toTopOf="@id/tv_name" />
+
+        <TextView
+            android:id="@+id/tv_tag_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_tag_orange"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:textColor="#FF9800"
+            android:textSize="10sp"
+            tools:text="使用中"
+            app:layout_constraintBottom_toBottomOf="@id/tv_name"
+            app:layout_constraintStart_toEndOf="@id/tv_tag_category"
+            app:layout_constraintTop_toTopOf="@id/tv_name" />
+
+        <!-- Right: Days Used Box -->
+        <LinearLayout
+            android:id="@+id/layout_days_used"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:background="@drawable/bg_days_used"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_name"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:id="@+id/tv_days_used"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#00b894"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                tools:text="237" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="使用天数"
+                android:textColor="#00b894"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Middle: Dates -->
+        <LinearLayout
+            android:id="@+id/layout_dates"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintEnd_toStartOf="@id/layout_days_used"
+            app:layout_constraintTop_toTopOf="@id/layout_days_used"
+            app:layout_constraintBottom_toBottomOf="@id/layout_days_used">
+            
+            <TextView
+                android:id="@+id/tv_buy_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📅 2025-05-30"
+                android:textColor="#666666"
+                android:textSize="10sp" />
+            
+            <TextView
+                android:id="@+id/tv_roi_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="⏳ 推算到期 2026-05-30"
+                android:textColor="#666666"
+                android:textSize="10sp" />
+                
+            <TextView
+                android:id="@+id/tv_estimated_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="💡 预计回本 2027-04-25"
+                android:textColor="#666666"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Left: Price & Cost -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/layout_days_used"
+            app:layout_constraintEnd_toStartOf="@id/layout_dates"
+            app:layout_constraintBottom_toBottomOf="@id/layout_days_used">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom">
+                <TextView
+                    android:id="@+id/tv_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#00b894"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="¥695.13" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="(价格)"
+                    android:textColor="#999999"
+                    android:textSize="10sp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginBottom="2dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_daily_cost"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="¥2.93/天" />
+
+            <ProgressBar
+                android:id="@+id/pb_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginTop="4dp"
+                android:progressDrawable="@drawable/bg_progress_bar"
+                tools:progress="34" />
+
+            <TextView
+                android:id="@+id/tv_progress_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="回本进度: 34%"
+                android:textColor="#999999"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>
